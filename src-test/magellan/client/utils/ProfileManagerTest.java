@@ -391,4 +391,62 @@ public class ProfileManagerTest {
     }
   }
 
+
+  @Test
+  public void testCopySettings() throws Exception {
+    Path source = settingsDir.resolve("magellan2");
+    Path target = settingsDir.resolve("elcano");
+    Files.createDirectories(source);
+    ProfileManager.init(source.toFile());
+    ProfileManager.add("second", null);
+    ProfileManager.setProfile("second");
+    ProfileManager.saveSettings();
+    Files.writeString(ProfileManager.getProfileDirectory("second").toPath().resolve(Client.SETTINGS_FILENAME),
+        "Hodor!");
+
+    assertFalse(ProfileManager.hasSettings(target.toFile()));
+    Collection<String> copied = ProfileManager.copySettings(source, target);
+    assertEquals(2, copied.size());
+    assertTrue(ProfileManager.hasSettings(target.toFile()));
+
+    assertEquals("second", ProfileManager.init(target.toFile()));
+    assertEquals(2, ProfileManager.getProfiles().size());
+    assertEquals(target.resolve("second"), ProfileManager.getProfileDirectory().toPath());
+    assertEquals("Hodor!", Files.readString(target.resolve("second").resolve(Client.SETTINGS_FILENAME)));
+    // source unchanged
+    assertEquals("Hodor!", Files.readString(source.resolve("second").resolve(Client.SETTINGS_FILENAME)));
+  }
+
+  @Test
+  public void testCopySettingsLegacy() throws Exception {
+    Path source = settingsDir.resolve("magellan2");
+    Path target = settingsDir.resolve("elcano");
+    Files.createDirectories(source);
+    Files.writeString(source.resolve(Client.SETTINGS_FILENAME), "Hodor!");
+
+    assertTrue(ProfileManager.copySettings(source, target).isEmpty());
+    ProfileManager.init(target.toFile());
+    assertEquals(1, ProfileManager.getProfiles().size());
+    assertEquals("Hodor!", Files.readString(ProfileManager.getProfileDirectory().toPath().resolve(
+        Client.SETTINGS_FILENAME)));
+    assertTrue(Files.exists(source.resolve(Client.SETTINGS_FILENAME)));
+  }
+
+  @Test
+  public void testCopySettingsExisting() throws Exception {
+    Path source = settingsDir.resolve("magellan2");
+    Path target = settingsDir.resolve("elcano");
+    Files.createDirectories(source);
+    Files.createDirectories(target);
+    Files.writeString(source.resolve(Client.SETTINGS_FILENAME), "Hodor!");
+    Files.writeString(target.resolve(Client.SETTINGS_FILENAME), "Elcano");
+
+    try {
+      ProfileManager.copySettings(source, target);
+      fail("exception expected");
+    } catch (ProfileException e) {
+      // expected
+    }
+    assertEquals("Elcano", Files.readString(target.resolve(Client.SETTINGS_FILENAME)));
+  }
 }

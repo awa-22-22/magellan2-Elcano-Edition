@@ -477,6 +477,91 @@ public class ProfileManager {
   }
 
   /**
+   * Checks whether a settings directory already contains settings, i.e. a {@link #INIFILE} or a legacy
+   * {@link Client#SETTINGS_FILENAME}. Can be called before {@link #init(File)}.
+   *
+   * @param settingsDirectory A settings directory, may be <code>null</code>
+   * @return <code>true</code> if there are settings in the directory
+   */
+  public static boolean hasSettings(File settingsDirectory) {
+    if (settingsDirectory == null)
+      return false;
+    File iniFile = new File(settingsDirectory, INIFILE);
+    File legacyFile = new File(settingsDirectory, Client.SETTINGS_FILENAME);
+    return (iniFile.isFile() && iniFile.length() > 0) || (legacyFile.isFile() && legacyFile.length() > 0);
+  }
+
+  /**
+   * Copies the settings of another Magellan installation (in particular of the original Magellan 2) into a settings
+   * directory without settings. Must be called <em>before</em> {@link #init(File)}. Profile names, profile
+   * directories and the current profile are kept. Legacy settings without profiles (only a
+   * {@link Client#SETTINGS_FILENAME}) are copied to <code>targetDir</code>, {@link #init(File)} moves them to the
+   * default profile then. The source directory is only read.
+   *
+   * @param sourceDir The settings directory to copy from
+   * @param targetDir The settings directory of this program, which must not contain settings yet
+   * @return The names of the copied profiles; for legacy settings, an empty collection
+   * @throws ProfileException If the target already has settings or the settings could not be read or copied
+   */
+  public static Collection<String> copySettings(Path sourceDir, Path targetDir) throws ProfileException {
+    if (hasSettings(targetDir.toFile()))
+      throw new ProfileException(Resources.get("profilemanager.exc.settingsexist", targetDir));
+    Properties newSettings = new OrderedOutputProperties();
+    try {
+      Files.createDirectories(targetDir);
+      Collection<String> profiles = getProfiles(sourceDir, newSettings);
+      if (profiles == null || profiles.isEmpty()) {
+        if ("true".equals(newSettings.getProperty(LEGACY_PROFILE))) {
+          copyLegacy(sourceDir, targetDir, false);
+          log.info("Copied legacy settings from " + sourceDir + " to " + targetDir);
+          return Collections.emptyList();
+        }
+        throw new ProfileException(Resources.get("profilemanager.exc.nosettings", sourceDir));
+      }
+
+      Collection<String> copied = new ArrayList<String>();
+      Path normalizedSource = sourceDir.toAbsolutePath().normalize();
+      for (String profile : profiles) {
+        String dirName = newSettings.getProperty(PROFILE_PREFIX + profile + DIRECTORY);
+        Path profileDir = dirName == null ? null : normalizedSource.resolve(dirName).normalize();
+        if (profileDir == null || !Files.isDirectory(profileDir)) {
+          log.info(profile + ": directory of profile not found, skipped");
+          removeProfileKeys(newSettings, profile);
+          continue;
+        }
+        // keep the relative directory; a directory outside of the settings directory is copied into it
+        Path relative = profileDir.startsWith(normalizedSource) && !profileDir.equals(normalizedSource)
+            ? normalizedSource.relativize(profileDir) : profileDir.getFileName();
+        Path newDir = targetDir.resolve(relative);
+        for (int i = 1; Files.exists(newDir); ++i) {
+          newDir = targetDir.resolve(relative.toString() + "_" + i);
+        }
+        FileUtils.copyDirectory(profileDir, newDir);
+        newSettings.setProperty(PROFILE_PREFIX + profile + DIRECTORY, targetDir.relativize(newDir).toString());
+        copied.add(profile);
+      }
+      if (copied.isEmpty())
+        throw new ProfileException(Resources.get("profilemanager.exc.nosettings", sourceDir));
+
+      try (BufferedOutputStream os = new BufferedOutputStream(Files.newOutputStream(targetDir.resolve(INIFILE)))) {
+        newSettings.storeToXML(os, "Magellan profile settings");
+      }
+      log.info("Copied profiles " + copied + " from " + sourceDir + " to " + targetDir);
+      return copied;
+    } catch (FileException | IOException e) {
+      throw new ProfileException(Resources.get("profilemanager.exc.ioerror", e.getMessage()), e);
+    }
+  }
+
+  private static void removeProfileKeys(Properties props, String profile) {
+    String prefix = PROFILE_PREFIX + profile + ".";
+    props.keySet().removeIf(key -> ((String) key).startsWith(prefix));
+    if (profile.equals(props.getProperty(CURRENT_PROFILE))) {
+      props.remove(CURRENT_PROFILE);
+    }
+  }
+
+  /**
    * Import magellan profiles from a settings directory
    * 
    * @param importDir

@@ -168,6 +168,7 @@ import magellan.client.utils.IconAdapterFactory;
 import magellan.client.utils.LanguageDialog;
 import magellan.client.utils.MagellanFinder;
 import magellan.client.utils.PluginSettingsFactory;
+import magellan.client.utils.ProfileDialog;
 import magellan.client.utils.ProfileManager;
 import magellan.client.utils.RendererLoader;
 import magellan.client.utils.ResourceSettingsFactory;
@@ -1358,6 +1359,10 @@ public class Client extends JFrame implements ShortcutListener, PreferencesFacto
       Client.startWindow = new StartWindow(startIcon, 5, parameters.resourceDir);
       Client.startWindow.setVisible(true);
       Client.startWindow.progress(0, Resources.get("clientstart.0"));
+
+      // first start: offer to take over the settings of the original Magellan 2 (before init creates a default
+      // profile)
+      ProfileDialog.offerMagellan2Settings(Client.startWindow, parameters.settingsDir);
 
       ProfileManager.init(parameters.settingsDir);
       if (parameters.profile != null) {

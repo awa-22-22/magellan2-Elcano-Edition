@@ -34,7 +34,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
@@ -370,22 +372,94 @@ public class ProfileDialog extends JDialog {
   }
 
   private void importProfiles() {
-    String[] options = new String[] { Resources.get("profiledialog.import.from.zip"), Resources.get(
-        "profiledialog.import.from.directory"), Resources.get(
+    String[] options = new String[] { Resources.get("profiledialog.import.from.magellan2"), Resources.get(
+        "profiledialog.import.from.zip"), Resources.get("profiledialog.import.from.directory"), Resources.get(
             "profiledialog.import.from.search") };
     int response = JOptionPane.showOptionDialog(this, Resources.get("profiledialog.import.modeselection"), null,
         JOptionPane.YES_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
     if (response == 0) {
-      importFromZip(this);
+      importFromMagellan2(this);
     }
     if (response == 1) {
-      importFromDir(this);
+      importFromZip(this);
     }
     if (response == 2) {
+      importFromDir(this);
+    }
+    if (response == 3) {
       importFromSearch(this);
     }
     updateList(profileList.getSelectedValue());
+  }
+
+  /**
+   * Imports the profiles of the original Magellan 2 as additional profiles. Warns before, because there are already
+   * profiles; profiles with the same name as an existing one are imported with a number appended.
+   */
+  protected static void importFromMagellan2(Component parent) {
+    File magellan2Dir = MagellanFinder.findMagellan2SettingsDirectory(ProfileManager.getSettingsDirectory());
+    if (magellan2Dir == null) {
+      JOptionPane.showMessageDialog(parent, Resources.get("profiledialog.import.magellan2.notfound"));
+      return;
+    }
+    Collection<String> existing = ProfileManager.getProfiles();
+    if (!existing.isEmpty()) {
+      Collection<String> newProfiles = ProfileManager.getProfiles(magellan2Dir.toPath());
+      List<String> conflicts = new ArrayList<String>();
+      if (newProfiles != null) {
+        for (String name : newProfiles) {
+          if (existing.contains(name)) {
+            conflicts.add(name);
+          }
+        }
+      }
+      String message = Resources.get("profiledialog.import.magellan2.warning", magellan2Dir, String.join(", ",
+          existing));
+      if (!conflicts.isEmpty()) {
+        message += "\n\n" + Resources.get("profiledialog.import.magellan2.conflicts", String.join(", ", conflicts));
+      }
+      if (JOptionPane.showConfirmDialog(parent, message, Resources.get("profiledialog.import.magellan2.title"),
+          JOptionPane.OK_CANCEL_OPTION, JOptionPane.WARNING_MESSAGE) != JOptionPane.OK_OPTION)
+        return;
+    }
+    try {
+      Collection<String> imported = ProfileManager.importProfilesFromDir(magellan2Dir.toPath());
+      JOptionPane.showMessageDialog(parent, Resources.get("profiledialog.import.imported", imported.size()));
+    } catch (ProfileException e) {
+      JOptionPane.showMessageDialog(parent, Resources.get("profiledialog.import.errors", magellan2Dir, e
+          .getMessage()));
+      log.warn(e);
+    }
+  }
+
+  /**
+   * Offers to take over the settings of the original Magellan 2 if this program has no settings yet. Must be called
+   * before {@link ProfileManager#init(File)}. Does nothing if there are already settings in
+   * <code>settingsDir</code> or no Magellan 2 settings can be found.
+   *
+   * @param parent The parent component of the dialogs
+   * @param settingsDir The settings directory of this program
+   */
+  public static void offerMagellan2Settings(Component parent, File settingsDir) {
+    if (settingsDir == null || ProfileManager.hasSettings(settingsDir))
+      return;
+    File magellan2Dir = MagellanFinder.findMagellan2SettingsDirectory(settingsDir);
+    if (magellan2Dir == null)
+      return;
+    if (JOptionPane.showConfirmDialog(parent, Resources.get("profiledialog.firststart.magellan2.question",
+        magellan2Dir, settingsDir), Resources.get("profiledialog.import.magellan2.title"),
+        JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) != JOptionPane.YES_OPTION) {
+      log.info("Taking over the Magellan 2 settings from " + magellan2Dir + " declined");
+      return;
+    }
+    try {
+      ProfileManager.copySettings(magellan2Dir.toPath(), settingsDir.toPath());
+    } catch (ProfileException e) {
+      log.warn(e);
+      JOptionPane.showMessageDialog(parent, Resources.get("profiledialog.import.errors", magellan2Dir, e
+          .getMessage()), Resources.get("profiledialog.import.magellan2.title"), JOptionPane.ERROR_MESSAGE);
+    }
   }
 
   protected static void importFromSearch(Dialog parent) {

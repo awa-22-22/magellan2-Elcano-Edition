@@ -1,11 +1,13 @@
 2026-11-22 / Magellan Elcano Edition 1.0.0 (not yet released) - awa-22-22 (alexanderwanner@web.de)
     * Magellan Elcano Edition (EE) introduced, derived from Magellan 2
     * own settings directory (Magellan-EE), so EE and Magellan 2 can be used side by side
+    * settings of Magellan 2 can be taken over: offered once at the first start (copied, Magellan 2 stays unchanged) and in the profile dialog (Import profiles -> From Magellan 2, added as additional profiles with a warning)
     * auto-update removed; the version is taken from the Maven build
     * marker jars magellan-client.jar / magellan-library.jar, so installers of Magellan 2 plugins accept the EE directory
     * new docking framework (Modern Docking instead of the abandoned InfoNode); saved and exported layouts keep their format
     * docks no longer offer the right-click options tab orientation/direction, split ratio, flip and mirror, and the top window bar (a saved one is moved to the left)
     * extended commands dock uses standard tabs with a close button
+    * docks can be maximized again: double click on the tab (or header) of a dock, or Desktop -> Maximize/restore dock; the maximized state is not stored in the layout
     * FlatLaf look and feels (Light, Dark, IntelliJ, Darcula, macOS Light/Dark) added
     * old look and feels removed (Kunststoff, Liquid, Plastic/JGoodies, Windows XP, PGS); a removed one falls back to Nimbus
     * skill chart of the faction statistics rebuilt on JFreeChart 1.5; tooltips are calculated per skill level
