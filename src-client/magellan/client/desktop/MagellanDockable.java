@@ -81,6 +81,14 @@ public class MagellanDockable extends JPanel implements Dockable {
   }
 
   /**
+   * Docks can be maximized to fill the whole window (double click on the tab or the header, or the desktop menu).
+   */
+  @Override
+  public boolean isMinMaxAllowed() {
+    return true;
+  }
+
+  /**
    * Magellan's dock components do their own scrolling. An additional scroll pane around them would
    * give them their preferred size instead of the visible size (e.g. huge empty areas in the orders
    * editor).

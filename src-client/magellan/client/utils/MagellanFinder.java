@@ -45,6 +45,12 @@ public class MagellanFinder {
    */
   private static final String HOME_DIR_NAME = ".magellan-ee";
 
+  /** Name of the settings directory of the original Magellan 2 below the application data directory. */
+  private static final String MAGELLAN2_APPDATA_DIR_NAME = "Magellan";
+
+  /** Name of the hidden settings directory of the original Magellan 2 in the user's home directory. */
+  private static final String MAGELLAN2_HOME_DIR_NAME = ".magellan";
+
   /**
    * Tries to create/read the settings file in <code>settDir</code> (first), the application data
    * directory (second, see {@link #getAppDataDirectory()}), <code>magDirectory</code> (third) or the
@@ -103,9 +109,21 @@ public class MagellanFinder {
   /**
    * Returns the directory for the settings of this program in the platform's application data directory. The name
    * differs from the one used by the original Magellan 2, see {@link #APPDATA_DIR_NAME}. In particular, the settings of
-   * Magellan 2 are never moved or copied; profiles can be imported explicitly in the profile search dialog.
+   * Magellan 2 are never moved or modified; they can be taken over at the first start or in the profile dialog, see
+   * {@link #findMagellan2SettingsDirectory(File)}.
    */
   public static File getAppDataDirectory() {
+    return getAppDataDirectory(APPDATA_DIR_NAME, HOME_DIR_NAME);
+  }
+
+  /**
+   * Returns the settings directory below the platform's application data directory.
+   *
+   * @param appDataName Name of the directory below the application data directory
+   * @param homeName Name of the (hidden) directory in the user's home directory, used if there is no application data
+   *          directory
+   */
+  private static File getAppDataDirectory(String appDataName, String homeName) {
     String os = System.getProperty("os.name");
     if (os != null) {
       os = os.toUpperCase();
@@ -129,11 +147,51 @@ public class MagellanFinder {
       if (dir != null && new File(dir).exists())
         if (os.contains("WIN") || os.contains("MAC") || (os.contains("LINUX") && !dir.equals(System.getProperty(
             "user.home"))))
-          return new File(dir, APPDATA_DIR_NAME);
+          return new File(dir, appDataName);
         else
-          return new File(dir, HOME_DIR_NAME);
+          return new File(dir, homeName);
     }
-    return new File(System.getProperty("user.home"), HOME_DIR_NAME);
+    return new File(System.getProperty("user.home"), homeName);
+  }
+
+  /**
+   * Searches the settings directory of the original Magellan 2, in the order Magellan 2 used: the application data
+   * directory (<code>Magellan</code>), the older hidden directories <code>.magellan</code> and <code>.magellan2</code>
+   * in the user's home directory and the home directory itself (very old versions kept their <code>magellan.ini</code>
+   * there). The directory is only read, never modified.
+   *
+   * @param ownSettingsDir The settings directory of this program, which is never returned; may be <code>null</code>
+   * @return The first directory containing a <code>profiles.ini</code> or <code>magellan.ini</code>, or
+   *         <code>null</code> if Magellan 2 settings cannot be found
+   */
+  public static File findMagellan2SettingsDirectory(File ownSettingsDir) {
+    File home = new File(System.getProperty("user.home"));
+    File[] candidates = new File[] { getAppDataDirectory(MAGELLAN2_APPDATA_DIR_NAME, MAGELLAN2_HOME_DIR_NAME),
+        new File(home, MAGELLAN2_HOME_DIR_NAME), new File(home, ".magellan2"), home };
+    for (File dir : candidates) {
+      if (dir != null && dir.isDirectory() && !isSameDirectory(dir, ownSettingsDir) && hasReadableSettings(dir)) {
+        MagellanFinder.log.info("Found Magellan 2 settings in " + dir.getAbsolutePath());
+        return dir;
+      }
+    }
+    return null;
+  }
+
+  private static boolean hasReadableSettings(File dir) {
+    File iniFile = new File(dir, ProfileManager.INIFILE);
+    File legacyFile = new File(dir, Client.SETTINGS_FILENAME);
+    return (iniFile.isFile() && iniFile.canRead() && iniFile.length() > 0)
+        || (legacyFile.isFile() && legacyFile.canRead() && legacyFile.length() > 0);
+  }
+
+  private static boolean isSameDirectory(File dir, File other) {
+    if (other == null)
+      return false;
+    try {
+      return dir.getCanonicalFile().equals(other.getCanonicalFile());
+    } catch (IOException e) {
+      return dir.getAbsoluteFile().equals(other.getAbsoluteFile());
+    }
   }
 
   private static boolean hasOrCreateSettings(File dir) {
