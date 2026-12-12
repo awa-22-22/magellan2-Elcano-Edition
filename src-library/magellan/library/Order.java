@@ -71,6 +71,12 @@ public interface Order {
   public boolean isPersistent();
 
   /**
+   * @return true if this order is prefixed by "!". The server suppresses error messages for such
+   *         orders, so Magellan should not report warnings for them either.
+   */
+  public boolean isQuiet();
+
+  /**
    * @param pos
    * @return the order at the specified position (between 0 and size()-1
    */

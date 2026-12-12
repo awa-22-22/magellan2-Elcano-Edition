@@ -231,4 +231,11 @@ public class SimpleOrder implements Order {
   public String getPrefix() {
     return prefix;
   }
+
+  /**
+   * @see magellan.library.Order#isQuiet()
+   */
+  public boolean isQuiet() {
+    return prefix.contains("!");
+  }
 }

@@ -128,6 +128,16 @@ public class OrderSyntaxInspector extends AbstractInspector {
   }
 
   /**
+   * Returns true if the problem should not be reported because the order is prefixed by "!" (the
+   * server suppresses error messages for such orders). Only semantic warnings are suppressed;
+   * errors and syntax warnings are still reported.
+   */
+  private boolean isSuppressed(Order order, Problem problem) {
+    return order.isQuiet() && problem != null && problem.getSeverity() == Severity.WARNING
+        && problem.getType() != OrderSyntaxProblemTypes.PARSE_WARNING.getType();
+  }
+
+  /**
    * @see AbstractInspector#findProblems(magellan.library.Unit)
    */
   @Override
@@ -148,7 +158,9 @@ public class OrderSyntaxInspector extends AbstractInspector {
     for (Order order : orders) {
       line++;
 
-      if (order.getProblem() != null) {
+      if (order.getProblem() != null && isSuppressed(order, order.getProblem())) {
+        // "!" order: the server suppresses error messages, so do we for semantic warnings
+      } else if (order.getProblem() != null) {
         Problem problem = order.getProblem();
         String message = problem.getMessage();
         if (message == null) {
@@ -200,6 +212,9 @@ public class OrderSyntaxInspector extends AbstractInspector {
       if (rel.problem != null && rel.origin == unit) {
         if (rel.line > 0) {
           Order order = rel.origin.getOrders2().get(rel.line - 1);
+          if (order != null && isSuppressed(order, rel.problem)) {
+            continue;
+          }
           if (order == null || (order.getProblem() == null && order.isValid())) {
             errors.add(ProblemFactory.createProblem(rel.problem.getSeverity(), rel.problem
                 .getType(), unit.getRegion(), unit, unit.getFaction(), unit, this, rel.problem

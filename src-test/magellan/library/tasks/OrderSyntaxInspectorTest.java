@@ -110,6 +110,51 @@ public class OrderSyntaxInspectorTest extends MagellanTestWithResources {
 
   }
 
+  /**
+   * GIB to a unit in another region: warning, unless the order is prefixed by "!" (bug #438).
+   */
+  @Test
+  public void testGiveOtherRegionQuiet() {
+    Region region1 = builder.addRegion(data, "1 0", "Region_1_0", "Ebene", 2);
+    builder.addUnit(data, "far", "Fern", faction0, region1);
+
+    unit.clearOrders();
+    unit.addOrder("LERNE Ausdauer");
+    unit.addOrder("GIB far 1 Silber");
+    process(region0);
+
+    OrderSyntaxInspector inspector = new OrderSyntaxInspector(data);
+    List<Problem> problems = inspector.findProblems(unit);
+    assertEquals(1, problems.size());
+    assertEquals(Problem.Severity.WARNING, problems.get(0).getSeverity());
+
+    unit.clearOrders();
+    unit.addOrder("LERNE Ausdauer");
+    unit.addOrder("!GIB far 1 Silber");
+    process(region0);
+    assertEquals(0, inspector.findProblems(unit).size());
+
+    unit.clearOrders();
+    unit.addOrder("LERNE Ausdauer");
+    unit.addOrder("!@GIB far 1 Silber");
+    process(region0);
+    assertEquals(0, inspector.findProblems(unit).size());
+
+    // unknown target is suppressed as well
+    unit.clearOrders();
+    unit.addOrder("LERNE Ausdauer");
+    unit.addOrder("!@GIB zzzz 1 Silber");
+    process(region0);
+    assertEquals(0, inspector.findProblems(unit).size());
+
+    // syntax problems are still reported
+    unit.clearOrders();
+    unit.addOrder("LERNE Ausdauer");
+    unit.addOrder("!GIB far xyz");
+    process(region0);
+    assertEquals(1, inspector.findProblems(unit).size());
+  }
+
   private void process(Region region) {
 
     relationFactory.processRegionNow(region);
