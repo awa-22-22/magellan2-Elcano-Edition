@@ -1857,17 +1857,17 @@ public class OrderWriterDialog extends InternationalizedDataDialog {
       cw.setConfirmedOnly(chkConfirmedOnly[type].isSelected());
       cw.setWriteUnitTagsAsVorlageComment(chkWriteUnitTagsAsVorlageComment[type].isSelected());
 
+      // the order writer is a singleton: always set (or reset) regions and group, otherwise the
+      // values of the previous save would be used
       if (chkSelRegionsOnly[type].isSelected() && (regions != null) && (regions.size() > 0)) {
         cw.setRegions(regions);
+      } else {
+        cw.setRegions(null);
       }
 
       cw.setForceUnixLineBreaks(forceUnixLineBreaks);
 
-      Group group = getGroup();
-
-      if (group != null) {
-        cw.setGroup(group);
-      }
+      cw.setGroup(getGroup());
 
       int writtenUnits = cw.write(stream);
 

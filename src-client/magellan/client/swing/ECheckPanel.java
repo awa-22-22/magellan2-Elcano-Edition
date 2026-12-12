@@ -395,9 +395,14 @@ public class ECheckPanel extends InternationalizedDataPanel implements Selection
       cmdWriter.setFaction(selectedFaction);
       cmdWriter.setECheckOptions(options);
 
+      // the order writer is a singleton: always set (or reset) regions and group, otherwise the
+      // values of a previous order save would be used
       if (chkSelRegionsOnly.isSelected() && (regions != null) && (regions.size() > 0)) {
         cmdWriter.setRegions(regions);
+      } else {
+        cmdWriter.setRegions(null);
       }
+      cmdWriter.setGroup(null);
 
       cmdWriter.setConfirmedOnly(chkConfirmedOnly.isSelected());
       cmdWriter.write(stream);
