@@ -1,3 +1,39 @@
 ## Neueste Meldungen
 
-TODOs
+Dies ist die erste Version der Magellan Elcano Edition (EE), einer Abspaltung von Magellan 2.
+
+Die wichtigsten Änderungen:
+
+  * Eigenes Einstellungsverzeichnis (Magellan-EE): Magellan EE und Magellan 2 können parallel benutzt werden.
+  * Die Einstellungen von Magellan 2 können übernommen werden: beim ersten Start einmalig angeboten (sie werden kopiert, Magellan 2 bleibt unverändert) oder jederzeit im Profildialog über "Profile importieren -> Aus Magellan 2".
+  * Bestehende Plugin-Installer von Magellan 2 akzeptieren auch das Verzeichnis von Magellan EE.
+  * Die automatische Aktualisierung wurde entfernt.
+  * Neues Docking-System: Die Fenster (Docks) werden von einer modernen Bibliothek verwaltet. Gespeicherte und exportierte Layouts bleiben verwendbar. Einige selten genutzte Optionen im Rechtsklickmenü der Docks (Ausrichtung der Reiter, Teilungsverhältnis, Spiegeln, obere Fensterleiste) entfallen.
+  * Docks lassen sich per Doppelklick auf ihren Reiter oder über Desktop -> Dock maximieren/wiederherstellen maximieren.
+  * Die Erweiterten Befehle nutzen normale Reiter mit Schließen-Knopf.
+  * Neue, moderne Erscheinungsbilder (FlatLaf: Light, Dark, IntelliJ, Darcula, macOS Light/Dark). Die alten Erscheinungsbilder (Kunststoff, Liquid, Plastic, Windows XP, PGS) wurden entfernt; wer eines davon benutzt hat, bekommt Nimbus.
+  * Die Talentgrafik der Parteienstatistik wurde neu aufgebaut; die Tooltips gelten jetzt je Talentstufe.
+  * Fehler behoben: Fehlende Schriften (leere Beschriftungen, Abstürze im Einstellungsdialog) nach dem Wechsel des Erscheinungsbilds.
+  * Fehler behoben: Nicht ausgewählte Gruppen und Regionen wurden im ECheck- und im Befehle-speichern-Dialog falsch behandelt.
+  * Hinter den Kulissen: Build mit Maven, alle Bibliotheken aktuell aus Maven Central, Server-Upload über den HTTP-Client von Java.
+
+Für eine Liste mit allen Änderungen siehe CHANGELOG.txt.
+
+## Release Notes
+
+This is the first version of Magellan Elcano Edition (EE), a fork of Magellan 2.
+
+The most important changes (for a complete list of changes see CHANGELOG.txt):
+
+  * Own settings directory (Magellan-EE): Magellan EE and Magellan 2 can be used side by side.
+  * The settings of Magellan 2 can be taken over: offered once at the first start (they are copied, Magellan 2 stays unchanged) or at any time in the profile dialog via "Import profiles -> From Magellan 2".
+  * Existing Magellan 2 plugin installers accept the Magellan EE directory as well.
+  * The automatic update has been removed.
+  * New docking system: the windows (docks) are managed by a modern library. Saved and exported layouts can still be used. A few rarely used options of the docks' right-click menu (tab orientation, split ratio, flip/mirror, top window bar) are gone.
+  * Docks can be maximized by double clicking their tab or via Desktop -> Maximize/restore dock.
+  * The extended commands dock uses standard tabs with a close button.
+  * New, modern look and feels (FlatLaf: Light, Dark, IntelliJ, Darcula, macOS Light/Dark). The old look and feels (Kunststoff, Liquid, Plastic, Windows XP, PGS) have been removed; if you used one of them, you get Nimbus.
+  * The skill chart of the faction statistics has been rebuilt; its tooltips now apply per skill level.
+  * Fixed: missing fonts (empty labels, crashes in the preferences dialog) after switching the look and feel.
+  * Fixed: groups and regions that were not selected were handled wrongly in the ECheck and Save Orders dialogs.
+  * Behind the scenes: built with Maven, all libraries up to date from Maven Central, server upload uses Java's HTTP client.
