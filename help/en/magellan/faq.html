@@ -36,7 +36,7 @@
           tooltips even doing!?</a></li>
     </ol>
 
-    <h2>2. Questions about Java</h2>
+    <h2>3. Questions about Java</h2>
 
     <ol>
       <li><a href="#Java">What is Java and why is it important?</a></li>
@@ -52,94 +52,48 @@
           software. What can I do?</a></li>
     </ol>
 
-    <h2>4. Questions about older Magellan versions</h2>
-
-    <ol>
-      <li><a href="#Installer">What does "Installer JAR" mean?</a></li>
-
-      <li><a href="#Dateiname">magellan-client.jar? Shouldn't the file
-          be called magellan.exe?</a></li>
-
-      <li><a href="#Verknuepfung">Why does another program (e.g.
-          WinZip or PowerArchiver) start, when I try to start Magellan by
-          double-clicking?</a></li>
-
-      <li><a href="#keinStart">Why doesn't Magellan start when I click
-          the file magellan-client.jar?</a></li>
-
-      <li><a href="#Speichermangel_legacy">Even though I have enough
-          RAM, Magellan reports a lack of memory. Why?</a></li>
-
-      <li><a href="#CRVerknuepfung">How do I make Magellan the default
-          program for CR-files under Windows2000/XP?</a></li>
-
-      <li><a href="#Kommandozeilenstart">How do I start Magellan from
-          the command prompt?</a></li>
-
-      <li><a href="#MacMagellan">How do I get Magellan to run on a
-          Mac?</a></li>
-
-      <li><a href="#Resourcenpfade">How do I handle resource paths?</a></li>
-
-      <li><a href="#base36nummern">Why does Magellan all of a sudden
-          not use Base-36 numbers for the units anymore?</a></li>
-
-      <li><a href="#VorlageBefehlsbestaetigung">How can I use Vorlage
-          to automatically confirm the orders of units?</a></li>
-    </ol>
-
-
     <h2>Answers</h2>
 
     <h3 class="faq" id="Installation">Q: What is required to start
       Magellan?</h3>
     <p>
-      <b>A:</b> Since version 2.1, only a single file is required to download
-      to install Magellan. You can find the right Version on the <a
-        href="https://magellan2.github.io">Magellan homepage</a> in the
-      download section. You will find versions for different operation systems
-      (Windows, Linux, MacOS). You will likely need administrator rights to
-      install Magellan under Windows. This will install all you need including
-      a <a href="#Java">Java</a> version. Updates from older versions should
-      work without issues, but there may be problems with older Plugins. In
-      this case you must disable those plugins or install a newer version.
+      <b>A:</b> You need <a href="#Java">Java</a> 11 or newer. Download the
+      zip file of the latest version from the <a
+        href="https://github.com/awa-22-22/magellan2-Elcano-Edition/releases">Releases page</a>, unpack it
+      into a folder of your choice and start Magellan with magellan.bat
+      (Windows) or magellan.sh (Linux, MacOS). There is no installer. To
+      update, unpack the new version; your settings are kept in a separate
+      folder. There may be problems with older plugins. In this case you must
+      disable those plugins or install a newer version.
     </p>
-    <p>If you have installed Java already, you may also just download and
-      unpack a zip file and start Magellan directly (preferably using
-      magellan.bat or magellan.sh). But this method is not recommended or
-      supported officially.</p>
 
     <h3 class="faq" id="Java">Q: What is Java and why is it important?</h3>
 
     <p>
       <b>A:</b> Java is the programming language used to write Magellan. The
       special thing about it is that it runs on many platforms (Windows, Linux,
-      Mac, ...). Since version 2.1, Magellan comes with its own version of
-      java. No need to require any additional thing.
+      Mac, ...). Magellan EE does not come with its own Java: you need Java 11
+      or newer installed on your computer (see the next question).
     </p>
 
-    <h3 class="faq" id="Javaversion">What Java version, exactly, should I
+    <h3 class="faq" id="Javaversion">Q: What Java version, exactly, should I
       download?</h3>
 
     <p>
-      <b>A:</b> Earlier versions of Magellan required you to install Java
-      first. One of the easiest ways to install Java right now is to download
-      an installer from <a href="https://adoptopenjdk.net/releases.html"
-        class="externalLink">AdoptOpenJDK</a>. There are several Java
-      distributions. We recommend, for example, <a
-        href="https://openjdk.java.net/" class="externalLink">Open JDK</a> oder
-      <a href="https://www.oracle.com/java/" class="externalLink">Oracle
-        Java SE</a>.
+      <b>A:</b> There are several Java distributions, all of them work. One of
+      the easiest to install is <a href="https://adoptium.net/" class="externalLink">Eclipse Temurin</a> (the successor of AdoptOpenJDK). Other
+      choices are, for example, <a href="https://openjdk.org/"
+        class="externalLink">OpenJDK</a> or <a
+        href="https://www.oracle.com/java/" class="externalLink">Oracle
+        Java SE</a>. On Linux, the Java packages of your distribution are fine.
     </p>
 
-    <p>At this moment (summer 2021) we recommend the following version,
-      that should work for most users:</p>
+    <p>We recommend:</p>
     <ul>
-      <li>AdoptOpenJDK</li>
-      <li>You operating, naturally (Windows for most)</li>
-      <li>OpenJDK 11 (LTS), or, by autumn 2021, OpenJDK 17 (LTS)</li>
-      <li>HotSpot JVM</li>
-      <li>usually x64</li>
+      <li>a JDK (see <a href="#jdk">JRE or JDK?</a>)</li>
+      <li>a long-term support (LTS) version: at least Java 11, a newer LTS
+        version such as 21 or 25 works as well</li>
+      <li>the version for your operating system and processor (usually x64)</li>
     </ul>
 
     <h3 class="faq" id="jdk">JRE or JDK?</h3>
@@ -188,56 +142,50 @@
 
     <h3 class="faq" id="needJava8">I need Java 8 for a different software.</h3>
 
-    <p>You can use several versions of java simultaneously, but this
-      requires some work.</p>
+    <p>You can install several versions of Java side by side. Magellan
+      then has to be told which one to use.</p>
 
     <p>
       <b>On Windows: </b>
     </p>
     <ol>
-      <li>Install Java 11, then Java 8. Your other software should now
-        work normally.</li>
-      <li>Locate the path of your Java 11 installation (for example
-        C:\Program Files\jdk-11.0.1).</li>
-      <li>Locate the file magellan.bat (usually in C:\Program
-        Files\Magellan\magellan.bat).</li>
-      <li>Edit this file as administrator. This should work roughly as
-        follows: Locate the entry for "notepad" in the start menu. Right click
-        it and choose "More ... Run as administrator".</li>
-      <li>Open the file magellan.bat in the notepad.</li>
+      <li>Install Java 11 or newer, then Java 8. Your other software should
+        now work normally.</li>
+      <li>Locate the path of your newer Java installation (for example
+        C:\Program Files\Eclipse Adoptium\jdk-21.0.5.11-hotspot).</li>
+      <li>Open the file magellan.bat in the folder where you unpacked
+        Magellan with a text editor (for example Notepad).</li>
       <li>Add this line at the start of the file (adapt it to your path
         from step 2):<br /> <code>SET JAVA_HOME=C:\Program
-          Files\jdk-11.0.1</code>
+          Files\Eclipse Adoptium\jdk-21.0.5.11-hotspot</code>
       </li>
+      <li>In the last line, replace <code>javaw</code> by
+        <code>"%JAVA_HOME%\bin\javaw"</code>.</li>
       <li>Save the file magellan.bat.</li>
-      <li>Magellan should now be started with Java 11.</li>
+      <li>Magellan is now started with the newer Java.</li>
     </ol>
 
     <p>
       <b>On Linux:</b>
     </p>
     <ol>
-      <li>Install sowohl 11 as well as Java 8.</li>
+      <li>Install Java 11 or newer as well as Java 8.</li>
       <li>Execute this command in a terminal: <code>update-alternatives
           --config java</code>. Choose the java version you need for your other
         program.
       </li>
-      <li>Remember the path to Java 11 displayed by the previous command
-        (for instance, <code>/usr/lib/jvm/java-11-openjkd-amd64</code>).
+      <li>Remember the path to the newer Java displayed by the previous
+        command (for instance, <code>/usr/lib/jvm/java-21-openjdk-amd64</code>).
       </li>
-      <li>Locate the file magellan.sh (usually at
-        $HOME/Magellan/magellan.sh).</li>
-      <li>Edit this file as follows: Add this line at the start of the
-        file (adapted to the path recorded in step 3 above):<br /> <code>export
-          JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64</code>
-      <li>Change the last line from<br /> <code>java -Xmx1200m
-          -jar "magellan-client.jar" "$@"</code> to<br /> <code>$JAVA_HOME/bin/java
-          -Xmx1200m -jar "magellan-client.jar" "$@"</code>.
+      <li>Open the file magellan.sh in the folder where you unpacked
+        Magellan with a text editor.</li>
+      <li>Change the last line from<br /> <code>exec java -Xmx1200m
+          -jar magellan-ee-*.jar "$@"</code> to<br /> <code>exec
+          /usr/lib/jvm/java-21-openjdk-amd64/bin/java -Xmx1200m -jar
+          magellan-ee-*.jar "$@"</code> (adapted to the path from step 3).
       </li>
       <li>Save the file magellan.sh.</li>
-
-      <li>Magellan should now be executed with Java 11.</li>
-
+      <li>Magellan is now started with the newer Java.</li>
     </ol>
 
     <h3 class="faq" id="Speichermangel">Q: Even though I have enough RAM,
@@ -245,15 +193,14 @@
 
     <p>
       <b>A:</b> Due to the architecture of Java, Magellan cannot always
-      allocate as much memory as it needs. In the installation directory of
-      Magellan (on Windows this is usually
-      <kbd>C:\Program Files\Magellan</kbd>
-      ) there is a file called
-      <kbd>magellan_launcher.vmoptions</kbd>
-      . You should edit this file (this may require administrative rights) and
-      add a line like
-      <kbd>-Xmx1G</kbd>
-      . This tells Java to allocate up to 1 Gigabyte of memory for Magellan.
+      allocate as much memory as it needs. The limit is set in the start
+      scripts in the folder where you unpacked Magellan: open
+      <kbd>magellan.bat</kbd> (Windows) or <kbd>magellan.sh</kbd> (Linux,
+      MacOS) with a text editor and change the value
+      <kbd>-Xmx1200m</kbd>
+      in the last line, for example to
+      <kbd>-Xmx2G</kbd>
+      . This tells Java to allocate up to 2 Gigabytes of memory for Magellan.
     </p>
     <p>
       It should usually be no problem to give up to half of your memory or more
@@ -264,13 +211,7 @@
       should be fine. If your whole system freezes on loading a big report, you
       may want to reduce this value and you can try to reduce the size of your
       report by not loading the whole map or not adding all your allies'
-      reports. The MemoryWatch plugin from the Magellan homepage may provide
-      further insights.
-    </p>
-
-    <p>
-      For other ways to allocate memory, especially for older versions of
-      Magellan, see <a href="#Speichermangel_legacy">this section</a>.
+      reports. The MemoryWatch plugin may provide further insights.
     </p>
 
     <h3 class="faq" id="ECheck">Q: How do i run ECheck?</h3>
@@ -284,270 +225,19 @@
     </p>
     <p>
       If you really want to run ECheck, you can do this from the <a
-        href="docks/echeck.html">ECheck dock</a>. Magellan comes with its own
-      ECheck version and is usually configured to use it, so that you only have
-      to click on "Run". If this should not work, maybe because you are using
-      settings from an earlier version, you can configure this in the <a
+        href="docks/echeck.html">ECheck dock</a>. Magellan EE does not come
+      with ECheck, so you have to download it separately. Then set the path to
+      your ECheck program in the <a
         href="menus/extras/options_resources.html">options dialog</a> under
-      "Resources". Just set the resource path to point to your ECheck
-      installation (something like
-      <kbd>C:\Program Files\Magellan\echeck\echeck.exe</kbd>
-      ).
+      "Resources" (something like
+      <kbd>C:\Games\ECheck\echeck.exe</kbd>
+      ) and click on "Run" in the ECheck dock.
     </p>
     <p>
       Should you experience funny symbols or messages like "Unknown order:
       N?CHSTER", there is likely a problem with text encoding. You can adjust
       the according setting in the <a
         href="menus/extras/options_system.html#Textkodierung">Options</a>.
-    </p>
-
-    <h3 class="faq" id="Installer">Q: What does "Installer JAR" mean?</h3>
-
-    <p>
-      <b>A:</b> Starting from Version 2, Magellan does not consist of just one
-      file any more. We have divided it into several files. In order to keep
-      the installation of Magellan simple, we have packaged the program into
-      one file called "Installer JAR". It's a Java program, just like Magellan
-      itself. It unpacks its content to a location you can specify during
-      installation. <br /> Starting from version 2 it is also possible to copy
-      a new version over an old version without first de-installing the old
-      version. The configuration files are conserved and adjusted when you
-      start magellan the next time.
-    </p>
-
-    <h3 class="faq" id="Dateiname">Q: magellan-client.jar? Shouldn't the
-      file be called magellan.exe?</h3>
-    <p>
-      <b>A:</b> No. To be honest, it is (almost) nothing more than a renamed
-      ZIP-file, but one that Java can handle and that you therefore don't need
-      to unpack with WinZip or a similar program. Magellan really consists of a
-      lot of files that are simply gathered within magellan-client.jar, but
-      Magellan should start when the JAR-file is double-clicked.
-    </p>
-
-    <h3 class="faq" id="Verknuepfung">Q: Why does another program (e.g.
-      WinZip or PowerArchiver) start, when I try to start Magellan by
-      double-clicking?</h3>
-    <p>
-      <b>A:</b> Because it is set to be the default program for the .jar
-      extension instead of Java. In PowerArchiver and WinZip you can undo that
-      in these programs' options, otherwise some manual action is needed:
-    </p>
-
-    <ol>
-      <li>In the Start menu click 'Run'</li>
-
-      <li>Type 'regedit' and click OK</li>
-
-      <li>In the tree on the left click the 'HKEY_CLASSES_ROOT' entry and
-        click on the entry '.jar'</li>
-
-      <li>In the window on the right, doubleclick on '(Default)'</li>
-
-      <li>Type <kbd>jarfile</kbd> and click OK
-      </li>
-
-      <li>Close the regedit program - done.</li>
-    </ol>
-
-    <h3 class="faq" id="keinStart">Q: Why doesn't Magellan start when I
-      click the file magellan-client.jar?</h3>
-    <p>
-      <b>A:</b> A possible cause for this is that the file
-      <kbd>magellan-client.jar</kbd>
-      is in a folder with a name that has spaces in it. This isn't a problem
-      that is caused by an error in Magellan, but by an inconvenience in the
-      default link between
-      <kbd>.jar</kbd>
-      -files with java.
-    </p>
-
-    <p>The simple solution is of course to move Magellan to a different
-      folder. The complex solution is as follows:</p>
-
-    <ol>
-      <li>In the Start menu click 'Run'</li>
-
-      <li>Type 'regedit' and click OK</li>
-
-      <li>In the tree on the left click the 'HKEY_CLASSES_ROOT' entry and
-        click on the entry 'jarfile'</li>
-
-      <li>Open the subentries 'shell', 'open' and finally 'command'</li>
-
-      <li>In the window on the right, doubleclick '(Default)', and
-        something like <kbd>(path to Java)\javaw.exe -jar %1</kbd> should
-        appear.
-      </li>
-
-      <li>Replace <kbd>%1</kbd> with <kbd>"%1"</kbd></li>
-
-      <li>Close the regedit program - done.</li>
-    </ol>
-
-    <p>
-      Background: If Magellan is in
-      <kbd>C:\My Documents\magellan-client.jar</kbd>
-      , then the regedit entry would try to initiate java to call
-      <kbd>(Path to Java)\javaw.exe -jar C:\My
-        Documents\magellan-client.jar</kbd>
-      , which means that java would try to run the file
-      <kbd>C:\My</kbd>
-      with parameters
-      <kbd>Documents\magellan-client.jar</kbd>
-      , which doesn't quite work out right. With the quotes this looks like
-      this:
-      <kbd>(Path to java)\javaw.exe -jar "C:\My
-        Documents\magellan-client.jar"</kbd>
-      , and here the actual
-      <kbd>magellan-client.jar</kbd>
-      file is started.
-    </p>
-
-    <p>
-      If this didn't help you can try to <a href="#4">start Magellan from
-        the command prompt</a> to be able to read possible error messages.
-    </p>
-
-    <h3 class="faq" id="CRVerknuepfung">Q: How do I make Magellan the
-      default program for CR-files under Windows2000/XP?</h3>
-
-    <p>
-      <b>A:</b> To do this you need to set up a link between Magellan and the
-      "CR" filetype. You can do this in Explorer under Extras, Folderoptions,
-      Filetypes:
-    </p>
-
-    <ol>
-      <li>Choose filetype "CR"</li>
-
-      <li>Click the "Advanced" button</li>
-
-      <li>In the "Edit filetype" window click the "New" button</li>
-
-      <li>In the "Action" field, enter <kbd>Magellan</kbd></li>
-
-      <li>In the "Program for this action" field enter <kbd>"(Path
-          to java)\javaw.exe" -jar "(Path to magellan)\magellan-client.jar"
-          "%1"</kbd>. javaw.exe and magellan-client.jar have to be entered with the
-        complete path (e.g. "c:\games\eressea\magellan-client.jar"). If the
-        path contains spaces, the surrounding quotes are mandatory.
-      </li>
-
-      <li>Click "OK"</li>
-
-      <li>In the "Edit filetype" window choose the "Magellan" entry from
-        the list "Actions".</li>
-
-      <li>Click the "As standard" button. The Magellan entry is now shown
-        in bold font.</li>
-
-      <li>Done :-)</li>
-    </ol>
-
-    <h3 class="faq" id="Kommandozeilenstart">Q: How do I start Magellan
-      from the command prompt?</h3>
-
-    <p>
-      <b>A:</b> Magellan (or Java) often only gives error messages at the
-      command prompt, therefore it can be useful to start Magellan from here.
-    </p>
-
-    <p>
-      To do this you first start the command prompt (in Windows ME under Start
-      menu open 'Run', type
-      <kbd>command</kbd>
-      and click OK, under Windows 2000/XP the command is
-      <kbd>cmd</kbd>
-      ). Then enter the following command:
-      <kbd>javaw -jar "(Path to Magellan)\magellan-client.jar"</kbd>
-      , so e.g.
-      <kbd>javaw -jar "C:\My Documents\magellan-client.jar"</kbd>
-      .
-    </p>
-
-    <p>
-      The command prompt parameters for Magellan are listed in the <a
-        href="reference/commandline.html">Reference</a>.
-    </p>
-
-    <h3 class="faq" id="MacMagellan">Q: How do I get Magellan to run on a
-      Mac?</h3>
-
-    <p>
-      <b>A:</b> Unfortunately Apple has only with the Mac OS X just released a
-      current Java-version that will support Magellan. To run Magellan use the
-      console the same as under Windows at the <a href="#4">command prompt</a>.
-    </p>
-
-    <h3 class="faq" id="Ressourcenpfade">Q: How do I handle resource
-      paths?</h3>
-
-    <p>
-      <b>A:</b> Resource paths are described on <a
-        href="reference/resources.html">their own site</a>.
-    </p>
-
-    <h3 class="faq" id="Speichermangel_legacy">Q: Even though I have
-      enough RAM, Magellan reports a lack of memory. Why?</h3>
-
-    <p>
-      <b>A:</b> Simply allocate a bit more memory for the Java Virtual Machine
-      (VM). Magellan requests memory from the VM, and when VM does not have any
-      to give, Magellan simply fails.
-    </p>
-
-    <p>You can allocate memory as follows:</p>
- <p>
-      Edit the text file
-      <kbd>magellan.bat</kbd>
-      (under Windows) or
-      <kbd>magellan.sh</kbd>
-      (Linux and Mac) and change all occurences of the form
-      <kbd>-Xmx000m</kbd>
-      to a larger value, for example
-      <kbd>-Xmx2000M</kbd>
-      , to allocate about 2 Gigabytes for Magellan.
-    </p>
-    <p><em>or</em></p>
-    <p>
-      Under Windows:<br /> Create an icon for Magellan on your desktop,
-      right-click on it and go to "Properties". Under "Target" enter the
-      following (the path should of course match your particular setup):<br />
-      <kbd>C:\Program Files\Java\jre6\bin\javaw.exe -Xms128M -Xmx512M
-        -jar "c:\Program Files\Eressea\Magellan\magellan-client.jar"</kbd>
-      or simply<br />
-      <kbd>javaw -Xms128M -Xmx512M -jar "c:\Program
-        Files\Eressea\Magellan\magellan-client.jar"</kbd>
-    </p>
-
-    <p>
-      Under Linux simply type (in the shell, in the magellan directory):<br />
-      <kbd>java -Xms128M -Xmx512M -jar magellan-client.jar</kbd>
-    </p>
-
-    <p>This tells the Java-VM to allocate a minimum of 128MB and a maximum
-      of 512MB. You can change these values according to your own setup.</p>
-
-    <h3 class="faq" id="base36nummern">Q: Why does Magellan all of a
-      sudden not use Base-36 numbers for the units anymore?</h3>
-
-    <p>
-      <b>A:</b>Most likely the
-      <kbd>36;Basis</kbd>
-      tag is missing in the CR. This basic tag defines the number base that
-      Magellan uses. For Eressea-CRs this usually is 36, other PBeMs using
-      older CR-versions (e.g. Verdanon) use decimal (base 10) and don't know
-      this tag. That's why Magellan assumes base 10 when there is no mention of
-      another number base in the CR.
-    </p>
-
-    <h3 class="faq" id="VorlageBefehlsbestaetigung">Q: How can I use
-      Vorlage to automatically confirm the orders of units?</h3>
-
-    <p>
-      <b>A:</b> With
-      <kbd>// #tag EINHEIT ejcOrdersConfirmed 1</kbd>
     </p>
 
     <h3 class="faq" id="ARR">Q: What is this § stuff in the ARR, ATR, or the

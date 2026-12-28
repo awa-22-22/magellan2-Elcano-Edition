@@ -51,7 +51,11 @@ Magellan EE keeps its settings (`magellan.ini`, profiles, logs) in its own folde
 
 Magellan EE never reads, moves or changes the settings of Magellan 2. (The original moves `~/.magellan` to `~/.local/share/Magellan` on Linux; this migration was removed.) With `-s <folder>` on the command line you can choose any other settings folder (`-d` sets the folder with the program data, `etc/`).
 
-To take your profiles over from Magellan 2, close Magellan 2 first, then open the profile dialog and start the profile search. Use "Select search folder" and pick the settings folder of Magellan 2 from the table above (searching the whole "User data folder" also finds it, but takes longer). Select the profiles you want and click "Import selected". The import copies the profiles into the folder of Magellan EE; nothing is moved or changed in Magellan 2. If a profile name already exists, the imported one gets a number appended, so existing profiles are not overwritten. (The button "Program data folder" only searches the folder of Magellan EE itself.)
+To take your settings over from Magellan 2, close Magellan 2 first. Then:
+
+- **First start:** if Magellan EE has no settings yet and finds those of Magellan 2, it offers once to take them over (profiles, options, layout). They are copied into the folder of Magellan EE; nothing is moved or changed in Magellan 2.
+- **Later:** open the profile dialog, click "Import profiles ..." and choose "From Magellan 2". The profiles of Magellan 2 are added to the existing ones; you are warned before, and a profile whose name already exists is imported with a number appended, so no profile is overwritten.
+- **Manually:** if the settings of Magellan 2 are in another folder, choose "Import profiles ..." -> "In a directory ..." and pick that folder, or use "Search profiles ...", "Select search folder" and "Import selected" to pick single profiles.
 
 ## Versions
 
@@ -59,6 +63,8 @@ The version is set in one place: `<revision>` in `pom.xml`. It is written into t
 
 - Local builds and the builds of the CI workflow are test versions: `<revision>-SNAPSHOT`, and in CI additionally the UTC time of the push, e.g. `1.0.0-SNAPSHOT.20261024-1530`.
 - A release version has no suffix (`mvn package -Dchangelist=`).
+
+To publish a release, push a tag `v<version>`, e.g. `v1.0.0`. The release workflow then builds the release version `1.0.0` (the version is taken from the tag, not from `pom.xml`) and creates a GitHub release with the distribution zip under [Releases](https://github.com/awa-22-22/magellan2-Elcano-Edition/releases). Set `<revision>` in `pom.xml` to the same version, so that local builds match.
 
 ## Contributing
 

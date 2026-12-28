@@ -30,7 +30,7 @@ jobs:
         java-version: 11
 
     - name: "Build binaries with mvn"
-      # test version: <revision>-SNAPSHOT.<UTC push time>, e.g. 2.1.2-EE.0-SNAPSHOT.20261024-1530
+      # test version: <revision>-SNAPSHOT.<UTC push time>, e.g. 1.0.0-SNAPSHOT.20261024-1530
       run: mvn -B package -Dchangelist=-SNAPSHOT.$(date -u +%Y%m%d-%H%M)
       
     - name: "Upload artifact"
