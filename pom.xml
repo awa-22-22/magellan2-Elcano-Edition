@@ -79,7 +79,7 @@
       <!-- modern look and feel (FlatLaf Light/Dark/IntelliJ/Darcula/macOS), see etc/plaf.ini -->
       <groupId>com.formdev</groupId>
       <artifactId>flatlaf</artifactId>
-      <version>3.7.2</version>
+      <version>3.8</version>
     </dependency>
     <dependency>
       <!-- bar chart in the skill chart of the faction statistics -->
